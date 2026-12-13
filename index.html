@@ -178,7 +178,8 @@
 
     .art-thumb {
       width: 100%;
-      height: 148px;
+      height: 156px;
+      object-fit: cover;
       display: block;
       background: var(--surface-alt);
     }
@@ -578,7 +579,7 @@
               <span id="previewCode">ESER KARTI</span>
             </div>
             <div class="catalog-body">
-              <div id="previewArtSvg"></div>
+              <div id="previewArtImg"></div>
               <div>
                 <div class="art-artist" id="previewArtist"></div>
                 <h3 style="font-size: 1.1rem; margin-bottom: 4px;" id="previewTitle"></h3>
@@ -617,93 +618,89 @@
         title: "Han Kahvesi",
         artist: "Bedri Rahmi Eyüboğlu",
         period: "Erken Cumhuriyet (1923–1950)",
+        image: "images/han-kahvesi.jpg",
         style: "Halk kültürü, nakış ve kilim motiflerinden beslenen coşkulu renkçi anlatım",
         colorReply: "Bedri Rahmi Eyüboğlu, Anadolu'nun kilim, yazma ve nakış motiflerinden beslenen canlı renkler kullanır. 'Han Kahvesi'nde sıcak tonlar ve ritmik desenler kahvehane ortamının neşesini ve hareketliliğini izleyiciye aktarır.",
         contextReply: "Erken Cumhuriyet Dönemi'nde sanatçılar yerel kültürü modern resimle buluşturmayı amaçlamıştır. Bu eser, gündelik yaşamın içindeki halk kültürünü sanatın merkezine taşıyan önemli bir örnektir.",
         workshopReply: "'Cumhuriyet'in Renkleri ve Motifleri' atölyesinde guaj veya pastel boyayla sıcak bir zemin oluşturup üzerine kilim/nakış desenleri ekleyerek kendi çağdaş yorumunu üretebilirsin.",
         followUp: "Sence bu eserdeki hangi renk veya desen grubu tabloya en çok hareket katıyor?",
-        clue: "Anadolu kilim ve nakış motiflerinden beslenen canlı renkler, hareketli gündelik yaşam ve geleneksel kahvehane atmosferi bu eserin temel özellikleridir.",
-        palette: ["#b54427", "#e09f3e", "#1b4965", "#f4d58d"]
+        clue: "Anadolu kilim ve nakış motiflerinden beslenen canlı renkler, hareketli gündelik yaşam ve geleneksel kahvehane atmosferi bu eserin temel özellikleridir."
       },
       {
         id: "turkuler",
         title: "Türküler",
         artist: "Bedri Rahmi Eyüboğlu",
         period: "Erken Cumhuriyet (1923–1950)",
+        image: "images/turkuler.jpg",
         style: "Sözlü halk geleneği ve motif tekrarlarıyla bütünleşen ritmik kompozisyon",
         colorReply: "'Türküler'de renkler tıpkı bir ezginin notaları gibi tekrar eden biçimlerle bir araya gelir. Sanatçı, yazma baskılarındaki motif mantığını kullanarak gözü kompozisyon içinde gezdirir.",
         contextReply: "Türküler, Anadolu insanının sevinçlerini, özlemlerini ve ortak hafızasını taşır. Bedri Rahmi bu sözlü mirası görsel ritme dönüştürerek kültürel belleği yaşatır.",
         workshopReply: "Dinlediğin bir türkünün duygusunu seçip renk ve motif tekrarıyla görsel bir afiş ya da kolaj çalışmasına dönüştürebilirsin.",
         followUp: "Bir türküyü renklere ve çizgilere çevirecek olsaydın hangi rengi 'nakarat' olarak seçerdin?",
-        clue: "Anadolu türkülerinin duygu dünyasını motif tekrarları ve coşkulu renklerle görselleştiren Bedri Rahmi Eyüboğlu çalışmasıdır.",
-        palette: ["#c94a2b", "#2a6f97", "#f2cc8f", "#3d405b"]
+        clue: "Anadolu türkülerinin duygu dünyasını motif tekrarları ve coşkulu renklerle görselleştiren Bedri Rahmi Eyüboğlu çalışmasıdır."
       },
       {
         id: "eller",
         title: "Eller",
         artist: "Abidin Dino",
         period: "Erken Cumhuriyet (1923–1950)",
+        image: "images/eller.jpg",
         style: "Toplumsal gerçekçilik ve insan emeğini vurgulayan güçlü çizgisel anlatım",
         colorReply: "Abidin Dino, 'Eller'de gösterişli renk oyunları yerine çizginin yalın ve çarpıcı gücüne odaklanır. Çizgilerin yönü ve yoğunluğu ellerdeki emeği ve duyguyu görünür kılar.",
         contextReply: "Sanatçı için 'el'; üretmenin, çalışmanın, dayanışmanın ve insan varoluşunun simgesidir. Yüz ifadesi olmadan yalnızca ellerle güçlü bir toplumsal anlatı kurar.",
         workshopReply: "'Yapay Zekâ ile Sanat Eleştirmeni Oluyorum' etkinliğinde bu eseri seçip çizgilerin duygusal etkisini inceleyen kısa bir sergi notu yazabilirsin.",
         followUp: "Kendi duygularını tek bir el hareketiyle çizmek isteseydin nasıl bir duruş çizerdin?",
-        clue: "Yüz ifadeleri yerine insan emeğini, üretkenliği ve toplumsal duyguyu çizgilerin gücüyle anlatan ünlü çalışmadır.",
-        palette: ["#264653", "#e76f51", "#f4a261", "#e9c46a"]
+        clue: "Yüz ifadeleri yerine insan emeğini, üretkenliği ve toplumsal duyguyu çizgilerin gücüyle anlatan ünlü çalışmadır."
       },
       {
         id: "koylu-kadin",
         title: "Köylü Kadın",
         artist: "Abidin Dino",
         period: "Erken Cumhuriyet (1923–1950)",
+        image: "images/koylu-kadin.jpg",
         style: "Anadolu insanının yaşam mücadelesini ve vakur duruşunu yansıtan figüratif üslup",
         colorReply: "Toprak tonları ve sade kontrastlar, Anadolu kırsalının gerçekçiliğini ve figürün vakur duruşunu öne çıkarır. Fazlalıklardan arınmış biçimler anlatımı doğrudan kılar.",
         contextReply: "Cumhuriyet Dönemi sanatında kırsal yaşam ve emekçi kadın figürü, toplumsal dönüşümün ve kültürel köklerin önemli bir parçası olarak ele alınır.",
         workshopReply: "Canlı Müze Drama etkinliğinde 'Sanatçı' rolünü üstlenip ziyaretçilerin eserle ilgili sorularını yanıtlayabilirsin.",
         followUp: "Bu figürün duruşu sana hangi duyguyu (sabır, kararlılık, umut vb.) çağrıştırıyor?",
-        clue: "Abidin Dino'nun Anadolu kadınının emeğini ve duruşunu sade ama güçlü bir anlatımla yansıttığı figür çalışmasıdır.",
-        palette: ["#582f0e", "#a47148", "#ddb892", "#2b2d42"]
+        clue: "Abidin Dino'nun Anadolu kadınının emeğini ve duruşunu sade ama güçlü bir anlatımla yansıttığı figür çalışmasıdır."
       },
       {
         id: "kompozisyon",
         title: "Kompozisyon",
         artist: "Nurullah Berk",
         period: "Erken Cumhuriyet (1923–1950)",
+        image: "images/kompozisyon.jpg",
         style: "Kübist ve konstrüktif biçim düzeniyle yerel kültürü birleştiren sentez anlayışı",
         colorReply: "Nurullah Berk, geometrik düzlemler ve dengeli renk bloklarıyla yapısal bir düzen kurar. Parçalanmış ve yeniden birleştirilmiş biçimler esere mimari bir sağlamlık verir.",
         contextReply: "Erken Cumhuriyet döneminde Batı'daki modern sanat akımlarının (özellikle kübizm ve konstrüktivizmin) Türk sanatına uyarlanmasında Nurullah Berk öncü rol oynamıştır.",
         workshopReply: "Cetvel ve geometrik formları kolaj parçalarıyla birleştirerek kendi kübist/konstrüktif kompozisyon denemeni yapabilirsin.",
         followUp: "Bir nesneyi geometrik parçalara böldüğünde ilk bakışta tanıman zorlaşıyor mu, yoksa yeni bir düzen mi görüyorsun?",
-        clue: "Nurullah Berk'in kübist ve konstrüktif geometrik düzen anlayışını yansıtan yapısal çalışmasıdır.",
-        palette: ["#1d3557", "#e63946", "#f1faee", "#457b9d"]
+        clue: "Nurullah Berk'in kübist ve konstrüktif geometrik düzen anlayışını yansıtan yapısal çalışmasıdır."
       },
       {
         id: "kadin",
         title: "Kadın",
         artist: "Nurullah Berk",
         period: "Erken Cumhuriyet (1923–1950)",
+        image: "images/kadin.jpg",
         style: "Figür ile geometrik yapı arasında kurulan modern Doğu-Batı estetik dengesi",
         colorReply: "Figürün hatları keskin ve düzenli geometrik yüzeylerle dengelenir. Renk alanları hem biçimi ayırır hem de kompozisyonda ritmik bir denge sağlar.",
         contextReply: "Nurullah Berk, geleneksel Türk sanatındaki düzen anlayışını modern biçim diliyle sentezleyerek Cumhuriyet resmine özgün bir yapısal yaklaşım kazandırmıştır.",
         workshopReply: "Quizlet eşleştirme kartlarında sanatçı–eser–akım bağını kurduktan sonra kendi sanatçı infografiğini tasarlayabilirsin.",
         followUp: "Bu eserde geometrik çizgiler figürün yumuşaklığını nasıl dengeliyor?",
-        clue: "Nurullah Berk'in kadın figürünü geometrik düzlemler ve modern kompozisyon kurgusuyla ele aldığı eserdir.",
-        palette: ["#283618", "#bc6c25", "#fefae0", "#606c38"]
+        clue: "Nurullah Berk'in kadın figürünü geometrik düzlemler ve modern kompozisyon kurgusuyla ele aldığı eserdir."
       }
     ];
 
-    function makeArtworkSvg(art, sizeClass = "art-thumb") {
-      const [c1, c2, c3, c4] = art.palette;
+    function makeArtworkImage(art, sizeClass = "art-thumb") {
       return `
-        <svg class="${sizeClass}" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-label="${art.title}">
-          <rect width="320" height="200" fill="${c4}" />
-          <rect x="14" y="14" width="292" height="172" rx="8" fill="#ffffff" fill-opacity="0.55" />
-          <circle cx="85" cy="95" r="46" fill="${c1}" fill-opacity="0.88" />
-          <polygon points="155,45 235,45 205,145 125,145" fill="${c2}" fill-opacity="0.88" />
-          <rect x="210" y="75" width="68" height="68" rx="10" fill="${c3}" fill-opacity="0.88" />
-          <path d="M28 162 Q85 135 145 162 T292 162" fill="none" stroke="${c1}" stroke-width="4" />
-          <text x="24" y="36" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e242b">${art.title}</text>
-        </svg>
+        <img
+          class="${sizeClass}"
+          src="${art.image}"
+          alt="${art.title} — ${art.artist}"
+          loading="lazy"
+        />
       `;
     }
 
@@ -723,7 +720,7 @@
 
       artGrid.innerHTML = list.map(art => `
         <article class="art-card ${art.id === selectedArt.id ? "selected" : ""}" data-id="${art.id}">
-          ${makeArtworkSvg(art)}
+          ${makeArtworkImage(art)}
           <div class="art-info">
             <div class="art-artist">${art.artist}</div>
             <div class="art-title">${art.title}</div>
@@ -841,7 +838,7 @@
       const note = criticText.value.trim() || "Eserin renk ve biçim özelliklerine ilişkin sergi notu henüz girilmedi.";
 
       document.getElementById("previewCode").textContent = art.id.toUpperCase();
-      document.getElementById("previewArtSvg").innerHTML = makeArtworkSvg(art, "art-thumb");
+      document.getElementById("previewArtImg").innerHTML = makeArtworkImage(art, "art-thumb");
       document.getElementById("previewArtist").textContent = art.artist;
       document.getElementById("previewTitle").textContent = art.title;
       document.getElementById("previewMeta").textContent = `${art.period} • ${art.style}`;
