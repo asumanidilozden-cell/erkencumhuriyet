@@ -3,27 +3,645 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cumhuriyet Dönemi Türk Resim Sanatı</title>
+  <title>Cumhuriyet Dönemi Türk Resim Sanatı — Akıllı Müze Rehberi &amp; Sanat Asistanı</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f6f3ec; color: #1e242b; margin: 0; padding: 24px; }
-    h1 { text-align: center; color: #1b4965; margin-bottom: 24px; }
-    .grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-    .card { background: #fff; border: 1px solid #dfd8ca; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-    .card img { width: 100%; height: 200px; object-fit: cover; display: block; }
-    .info { padding: 14px; }
-    .artist { font-size: 12px; font-weight: bold; color: #b54427; text-transform: uppercase; }
-    .title { font-size: 18px; font-weight: bold; margin: 4px 0; }
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-alt: #efeae0;
+      --ink: #1e242b;
+      --muted: #5b6470;
+      --accent: #1b4965;
+      --accent-2: #b54427;
+      --border: #dfd8ca;
+      --success: #1f6f4a;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(30, 36, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #163a52 0%, #1b4965 55%, #7c3220 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner { max-width: 1200px; margin: 0 auto; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    h1 { font-size: clamp(1.35rem, 2.5vw, 2rem); font-weight: 700; margin-bottom: 8px; }
+    .subtitle { color: rgba(255, 255, 255, 0.92); font-size: 0.96rem; max-width: 860px; }
+
+    .nav-bar {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    main { max-width: 1200px; margin: 18px auto 0; padding: 0 20px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-label { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+
+    .chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+
+    .gallery-assistant-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) { .gallery-assistant-grid { grid-template-columns: 1fr; } }
+
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .art-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .art-card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(27, 73, 101, 0.16); }
+
+    .art-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-alt);
+    }
+
+    .art-info { padding: 12px; }
+    .art-artist { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--accent-2); margin-bottom: 3px; }
+    .art-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .art-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .assistant-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+
+    .selected-banner {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .selected-banner h3 { font-size: 1.02rem; color: var(--accent); }
+    .selected-banner p { font-size: 0.84rem; color: var(--muted); }
+
+    .quick-questions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+    .q-btn {
+      background: #eef4f8;
+      color: var(--accent);
+      border: 1px solid #c6daea;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chat-log {
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      background: #faf8f4;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .msg { padding: 10px 12px; border-radius: 10px; font-size: 0.89rem; }
+    .msg.user { background: var(--accent); color: #fff; align-self: flex-end; max-width: 88%; }
+    .msg.bot { background: #fff; border: 1px solid var(--border); color: var(--ink); align-self: flex-start; max-width: 95%; }
+
+    .follow-up {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed #d6cfc2;
+      font-size: 0.84rem;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .chat-form { display: flex; gap: 8px; }
+
+    .chat-input, textarea, select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cfc7b8;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .critic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 850px) { .critic-grid { grid-template-columns: 1fr; } }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+
+    .catalog-preview { border: 2px solid var(--accent); border-radius: 12px; padding: 16px; background: #fffdf9; }
+
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .catalog-body { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 520px) { .catalog-body { grid-template-columns: 1fr; } }
+
+    .critic-quote {
+      margin-top: 10px;
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .game-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .clue-box {
+      background: #eef4f8;
+      border-left: 4px solid var(--accent-2);
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .feedback-box { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; margin-top: 10px; display: none; }
+    .feedback-box.ok { display: block; background: #e6f5ee; color: var(--success); border: 1px solid #9fd4bc; }
+    .feedback-box.err { display: block; background: #fdeceb; color: #9e2315; border: 1px solid #f2b5ae; }
   </style>
 </head>
 <body>
-  <h1>Cumhuriyet Dönemi Türk Resim Sanatı</h1>
-  <div class="grid">
-    <div class="card"><img src="han-kahvesi.jpg" alt="Han Kahvesi"><div class="info"><div class="artist">Bedri Rahmi Eyüboğlu</div><div class="title">Han Kahvesi</div></div></div>
-    <div class="card"><img src="turkuler.jpg" alt="Türküler"><div class="info"><div class="artist">Bedri Rahmi Eyüboğlu</div><div class="title">Türküler</div></div></div>
-    <div class="card"><img src="eller.jpg" alt="Eller"><div class="info"><div class="artist">Abidin Dino</div><div class="title">Eller</div></div></div>
-    <div class="card"><img src="koylu-kadin.jpg" alt="Köylü Kadın"><div class="info"><div class="artist">Abidin Dino</div><div class="title">Köylü Kadın</div></div></div>
-    <div class="card"><img src="kompozisyon.jpg" alt="Kompozisyon"><div class="info"><div class="artist">Nurullah Berk</div><div class="title">Kompozisyon</div></div></div>
-    <div class="card"><img src="kadın.jpg" alt="Kadın"><div class="info"><div class="artist">Nurullah Berk</div><div class="title">Kadın</div></div></div>
-  </div>
-</body>
-</html>
+  <header>
+    <div class="header-inner">
+      <div class="badge">TÜBİTAK 2204-B PROTOTİP • CUMHURİYET DÖNEMİ TÜRK RESİM SANATI</div>
+      <h1>Akıllı Müze Rehberi &amp; Yapay Zekâ Sanat Asistanı</h1>
+      <p class="subtitle">
+        Öğrenciler için etkileşimli dijital galeri, pedagojik Sanat Asistanı, Sanat Eleştirmeni kart üretici ve İpucu &amp; Eşleştirme oyunu.
+      </p>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <button type="button" class="tab-btn active" data-tab="gallery">1. Dijital Galeri &amp; Sanat Asistanı</button>
+    <button type="button" class="tab-btn" data-tab="critic">2. Sanat Eleştirmeni Kartı</button>
+    <button type="button" class="tab-btn" data-tab="game">3. İpucu &amp; Eşleştirme Oyunu</button>
+  </nav>
+
+  <main>
+    <section id="tab-gallery" class="tab-panel active">
+      <div class="filter-row">
+        <span class="filter-label">Sanatçı Filtresi:</span>
+        <button type="button" class="chip active" data-artist="all">Tümü (6 Eser)</button>
+        <button type="button" class="chip" data-artist="Bedri Rahmi Eyüboğlu">Bedri Rahmi Eyüboğlu</button>
+        <button type="button" class="chip" data-artist="Abidin Dino">Abidin Dino</button>
+        <button type="button" class="chip" data-artist="Nurullah Berk">Nurullah Berk</button>
+      </div>
+
+      <div class="gallery-assistant-grid">
+        <div class="art-grid" id="artGrid"></div>
+
+        <aside class="assistant-box">
+          <div class="selected-banner" id="selectedBanner"></div>
+
+          <div class="quick-questions">
+            <button type="button" class="q-btn" data-qtype="color">Renk ve Üslup</button>
+            <button type="button" class="q-btn" data-qtype="context">Dönem ve Anlam</button>
+            <button type="button" class="q-btn" data-qtype="workshop">Atölye Önerisi</button>
+          </div>
+
+          <div class="chat-log" id="chatLog"></div>
+
+          <form class="chat-form" id="chatForm">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Seçili eser hakkında soru sor..." autocomplete="off" />
+            <button type="submit" class="btn-primary">Sor</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-critic" class="tab-panel">
+      <div class="critic-grid">
+        <div class="panel-card">
+          <h2 style="margin-bottom: 12px; font-size: 1.15rem;">Müze Sergi Kataloğu Eleştirisi Yaz</h2>
+          <div class="form-group">
+            <label for="criticStudent">Öğrenci Adı / Grup</label>
+            <input type="text" id="criticStudent" placeholder="Örn: Ö-01 — Sanat Eleştirmeni" />
+          </div>
+          <div class="form-group">
+            <label for="criticArtwork">İncelenen Eser</label>
+            <select id="criticArtwork"></select>
+          </div>
+          <div class="form-group">
+            <label for="criticText">Katalog Eleştirisi</label>
+            <textarea id="criticText" rows="5"></textarea>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" id="updateCriticBtn">Kartı Güncelle</button>
+            <button type="button" class="btn-secondary" id="copyCriticBtn">Metni Kopyala</button>
+            <button type="button" class="btn-secondary" onclick="window.print()">Kartı Yazdır</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="catalog-preview">
+            <div class="catalog-header">
+              <span>CUMHURİYET DÖNEMİ DİJİTAL KATALOG</span>
+              <span id="previewCode">ESER KARTI</span>
+            </div>
+            <div class="catalog-body">
+              <div id="previewArtImg"></div>
+              <div>
+                <div class="art-artist" id="previewArtist"></div>
+                <h3 style="font-size: 1.1rem; margin-bottom: 4px;" id="previewTitle"></h3>
+                <p class="art-meta" id="previewMeta"></p>
+                <p style="font-size: 0.82rem; color: var(--muted); margin-top: 6px;" id="previewStudent"></p>
+              </div>
+            </div>
+            <div class="critic-quote" id="previewQuote"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-game" class="tab-panel">
+      <div class="game-card">
+        <div class="score-bar">
+          <span id="gameProgress">Soru 1 / 6</span>
+          <span id="gameScore">Puan: 0</span>
+        </div>
+        <div class="clue-box" id="gameClue"></div>
+        <div class="choices-grid" id="gameChoices"></div>
+        <div class="feedback-box" id="gameFeedback"></div>
+        <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center;">
+          <button type="button" class="btn-secondary" id="restartGameBtn">Oyunu Yeniden Başlat</button>
+          <button type="button" class="btn-primary" id="nextGameBtn" style="display: none;">Sonraki İpucu →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ARTWORKS = [
+      {
+        id: "han-kahvesi",
+        title: "Han Kahvesi",
+        artist: "Bedri Rahmi Eyüboğlu",
+        period: "Erken Cumhuriyet (1923–1950)",
+        image: "han-kahvesi.jpg",
+        style: "Halk kültürü ve kilim/nakış motiflerinden beslenen renkçi anlatım",
+        colorReply: "Anadolu kilim, yazma ve nakış motiflerinden beslenen sıcak tonlar ve ritmik desenler kahvehane atmosferine canlılık katar.",
+        contextReply: "Erken Cumhuriyet Dönemi'nde yerel halk kültürünün modern resimle buluşmasını ve gündelik yaşamı merkeze alır.",
+        workshopReply: "Sıcak renklerle zemin oluşturup yerel motifleri kolaj veya boyayla kendi yorumunla birleştirebilirsin.",
+        followUp: "Bu eserdeki hangi renk veya desen grubu tabloya en çok hareket katıyor?",
+        clue: "Anadolu motiflerinden beslenen canlı renkler ve gündelik kahvehane yaşamı öne çıkar."
+      },
+      {
+        id: "turkuler",
+        title: "Türküler",
+        artist: "Bedri Rahmi Eyüboğlu",
+        period: "Erken Cumhuriyet (1923–1950)",
+        image: "turkuler.jpg",
+        style: "Sözlü halk geleneği ve motif tekrarlarıyla bütünleşen ritmik kompozisyon",
+        colorReply: "Tekrar eden biçimler ve canlı renkler, türkülerdeki ezgi ve ritim duygusunu görselleştirir.",
+        contextReply: "Anadolu insanının ortak belleğini ve türkü kültürünü görsel bir ritimle yaşatır.",
+        workshopReply: "Sevdiğin bir türkünün duygusunu renk ve motif tekrarlarıyla görsel bir çalışmaya dönüştürebilirsin.",
+        followUp: "Bir türküyü renklere çevirecek olsaydın hangi rengi öne çıkarırdın?",
+        clue: "Anadolu türkülerinin duygu dünyasını motif tekrarlarıyla görselleştiren Bedri Rahmi çalışmasıdır."
+      },
+      {
+        id: "eller",
+        title: "Eller",
+        artist: "Abidin Dino",
+        period: "Erken Cumhuriyet (1923–1950)",
+        image: "eller.jpg",
+        style: "İnsan emeğini vurgulayan güçlü çizgisel anlatım",
+        colorReply: "Çizgilerin yönü ve yoğunluğu, ellerdeki emeği ve duyguyu yalın biçimde görünür kılar.",
+        contextReply: "Üretmenin, çalışmanın ve dayanışmanın simgesi olarak yalnızca eller üzerinden güçlü bir anlatı kurar.",
+        workshopReply: "Eserdeki çizgilerin duygusal etkisini inceleyen kısa bir sergi eleştirisi yazabilirsin.",
+        followUp: "Tek bir el hareketiyle hangi duyguyu anlatmak isterdin?",
+        clue: "Yüz ifadeleri yerine insan emeğini ve üretkenliği çizgilerle anlatan çalışmadır."
+      },
+      {
+        id: "koylu-kadin",
+        title: "Köylü Kadın",
+        artist: "Abidin Dino",
+        period: "Erken Cumhuriyet (1923–1950)",
+        image: "koylu-kadin.jpg",
+        style: "Anadolu insanının yaşam mücadelesini yansıtan figüratif üslup",
+        colorReply: "Toprak tonları ve sade kontrastlar, figürün vakur duruşunu ve gerçekçiliği öne çıkarır.",
+        contextReply: "Cumhuriyet Dönemi sanatında kırsal yaşam ve emekçi kadın figürünün kültürel yerini yansıtır.",
+        workshopReply: "Canlı Müze Drama etkinliğinde eserdeki figür veya sanatçı rolünü canlandırabilirsin.",
+        followUp: "Bu figürün duruşu sana hangi duyguyu çağrıştırıyor?",
+        clue: "Abidin Dino'nun Anadolu kadınının emeğini ve duruşunu sade bir anlatımla yansıttığı eserdir."
+      },
+      {
+        id: "kompozisyon",
+        title: "Kompozisyon",
+        artist: "Nurullah Berk",
+        period: "Erken Cumhuriyet (1923–1950)",
+        image: "kompozisyon.jpg",
+        style: "Kübist ve konstrüktif biçim düzeniyle yerel kültürü birleştiren anlayış",
+        colorReply: "Geometrik düzlemler ve dengeli renk blokları yapısal ve mimari bir düzen kurar.",
+        contextReply: "Modern sanat akımlarının (kübizm ve konstrüktivizm) Türk sanatına uyarlanmasında öncü bir yaklaşımdır.",
+        workshopReply: "Geometrik formları birleştirerek kendi yapısal kompozisyon denemeni yapabilirsin.",
+        followUp: "Geometrik parçalar kompozisyonda nasıl bir düzen oluşturuyor?",
+        clue: "Nurullah Berk'in kübist ve konstrüktif geometrik düzen anlayışını yansıtan çalışmasıdır."
+      },
+      {
+        id: "kadin",
+        title: "Kadın",
+        artist: "Nurullah Berk",
+        period: "Erken Cumhuriyet (1923–1950)",
+        image: "kadın.jpg",
+        style: "Figür ile geometrik yapı arasında kurulan modern estetik denge",
+        colorReply: "Düzenli geometrik yüzeyler ve renk alanları figürle ritmik bir denge sağlar.",
+        contextReply: "Geleneksel düzen anlayışını modern biçim diliyle sentezleyen Cumhuriyet dönemi çalışmasıdır.",
+        workshopReply: "Sanatçı–eser–akım eşleştirmesi sonrası kendi dijital infografiğini tasarlayabilirsin.",
+        followUp: "Bu eserde geometrik çizgiler figürü nasıl dengeliyor?",
+        clue: "Nurullah Berk'in kadın figürünü geometrik düzlemlerle ele aldığı eserdir."
+      }
+    ];
+
+    let selectedArt = ARTWORKS[0];
+    let activeArtistFilter = "all";
+
+    const artGrid = document.getElementById("artGrid");
+    const selectedBanner = document.getElementById("selectedBanner");
+    const chatLog = document.getElementById("chatLog");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+
+    function imgTag(art) {
+      return '<img class="art-thumb" src="' + art.image + '" alt="' + art.title + ' - ' + art.artist + '" />';
+    }
+
+    function renderGallery() {
+      const list = activeArtistFilter === "all"
+        ? ARTWORKS
+        : ARTWORKS.filter(a => a.artist === activeArtistFilter);
+
+      artGrid.innerHTML = list.map(art => (
+        '<article class="art-card ' + (art.id === selectedArt.id ? "selected" : "") + '" data-id="' + art.id + '">' +
+          imgTag(art) +
+          '<div class="art-info">' +
+            '<div class="art-artist">' + art.artist + '</div>' +
+            '<div class="art-title">' + art.title + '</div>' +
+            '<div class="art-meta">' + art.period + '</div>' +
+          '</div>' +
+        '</article>'
+      )).join("");
+
+      artGrid.querySelectorAll(".art-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const found = ARTWORKS.find(a => a.id === card.dataset.id);
+          if (found) selectArtwork(found);
+        });
+      });
+    }
+
+    function appendBotMessage(mainText, followUpText) {
+      const div = document.createElement("div");
+      div.className = "msg bot";
+      div.innerHTML = '<div>' + mainText + '</div>' + (followUpText ? '<div class="follow-up">Düşünme Sorusu: ' + followUpText + '</div>' : '');
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function appendUserMessage(text) {
+      const div = document.createElement("div");
+      div.className = "msg user";
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function selectArtwork(art) {
+      selectedArt = art;
+      renderGallery();
+      selectedBanner.innerHTML = '<h3>Seçili Eser: ' + art.title + '</h3><p><strong>' + art.artist + '</strong> • ' + art.style + '</p>';
+      chatLog.innerHTML = "";
+      appendBotMessage(
+        'Merhaba! Şu an <strong>' + art.artist + '</strong> imzalı <strong>"' + art.title + '"</strong> eserini inceliyorsun.',
+        art.followUp
+      );
+    }
+
+    function answerQuestion(rawText, qType = null) {
+      const q = rawText.toLowerCase();
+      let reply = selectedArt.contextReply;
+      if (qType === "color" || q.includes("renk") || q.includes("motif") || q.includes("çizgi")) {
+        reply = selectedArt.colorReply;
+      } else if (qType === "workshop" || q.includes("atölye") || q.includes("etkinlik")) {
+        reply = selectedArt.workshopReply;
+      }
+      appendBotMessage(reply, selectedArt.followUp);
+    }
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeArtistFilter = chip.dataset.artist;
+        renderGallery();
+      });
+    });
+
+    document.querySelectorAll(".q-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qtype = btn.dataset.qtype;
+        const label = btn.textContent.trim();
+        appendUserMessage(selectedArt.title + " — " + label);
+        answerQuestion(label, qtype);
+      });
+    });
+
+    chatForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      appendUserMessage(val);
+      answerQuestion(val);
+      chatInput.value = "";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const criticArtwork = document.getElementById("criticArtwork");
+    const criticStudent = document.getElementById("criticStudent");
+    const criticText = document.getElementById("criticText");
+
+    criticArtwork.innerHTML = ARTWORKS.map(a => '<option value="' + a.id + '">' + a.title + ' — ' + a.artist + '</option>').join("");
+    criticText.value = "Eserde renk, biçim ve dönemsel atmosfer birlikte değerlendirilmiştir.";
+
+    function updateCriticCard() {
+      const art = ARTWORKS.find(a => a.id === criticArtwork.value) || ARTWORKS[0];
+      const studentName = criticStudent.value.trim() || "Genç Sanat Eleştirmeni";
+      const note = criticText.value.trim() || "Sergi eleştirisi notu.";
+
+      document.getElementById("previewCode").textContent = art.id.toUpperCase();
+      document.getElementById("previewArtImg").innerHTML = imgTag(art);
+      document.getElementById("previewArtist").textContent = art.artist;
