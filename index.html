@@ -510,7 +510,6 @@
   </nav>
 
   <main>
-    <!-- SEKME 1: GALERİ + SANAT ASİSTANI -->
     <section id="tab-gallery" class="tab-panel active">
       <div class="filter-row">
         <span class="filter-label">Sanatçı Filtresi:</span>
@@ -548,7 +547,6 @@
       </div>
     </section>
 
-    <!-- SEKME 2: SANAT ELEŞTİRMENİ KARTI -->
     <section id="tab-critic" class="tab-panel">
       <div class="critic-grid">
         <div class="panel-card critic-left">
@@ -593,7 +591,6 @@
       </div>
     </section>
 
-    <!-- SEKME 3: İPUCU & EŞLEŞTİRME OYUNU -->
     <section id="tab-game" class="tab-panel">
       <div class="game-card">
         <div class="score-bar">
@@ -618,7 +615,7 @@
         title: "Han Kahvesi",
         artist: "Bedri Rahmi Eyüboğlu",
         period: "Erken Cumhuriyet (1923–1950)",
-        image: "images/han-kahvesi.jpg",
+        image: "han-kahvesi.jpg",
         style: "Halk kültürü, nakış ve kilim motiflerinden beslenen coşkulu renkçi anlatım",
         colorReply: "Bedri Rahmi Eyüboğlu, Anadolu'nun kilim, yazma ve nakış motiflerinden beslenen canlı renkler kullanır. 'Han Kahvesi'nde sıcak tonlar ve ritmik desenler kahvehane ortamının neşesini ve hareketliliğini izleyiciye aktarır.",
         contextReply: "Erken Cumhuriyet Dönemi'nde sanatçılar yerel kültürü modern resimle buluşturmayı amaçlamıştır. Bu eser, gündelik yaşamın içindeki halk kültürünü sanatın merkezine taşıyan önemli bir örnektir.",
@@ -631,7 +628,7 @@
         title: "Türküler",
         artist: "Bedri Rahmi Eyüboğlu",
         period: "Erken Cumhuriyet (1923–1950)",
-        image: "images/turkuler.jpg",
+        image: "turkuler.jpg",
         style: "Sözlü halk geleneği ve motif tekrarlarıyla bütünleşen ritmik kompozisyon",
         colorReply: "'Türküler'de renkler tıpkı bir ezginin notaları gibi tekrar eden biçimlerle bir araya gelir. Sanatçı, yazma baskılarındaki motif mantığını kullanarak gözü kompozisyon içinde gezdirir.",
         contextReply: "Türküler, Anadolu insanının sevinçlerini, özlemlerini ve ortak hafızasını taşır. Bedri Rahmi bu sözlü mirası görsel ritme dönüştürerek kültürel belleği yaşatır.",
@@ -644,7 +641,7 @@
         title: "Eller",
         artist: "Abidin Dino",
         period: "Erken Cumhuriyet (1923–1950)",
-        image: "images/eller.jpg",
+        image: "eller.jpg",
         style: "Toplumsal gerçekçilik ve insan emeğini vurgulayan güçlü çizgisel anlatım",
         colorReply: "Abidin Dino, 'Eller'de gösterişli renk oyunları yerine çizginin yalın ve çarpıcı gücüne odaklanır. Çizgilerin yönü ve yoğunluğu ellerdeki emeği ve duyguyu görünür kılar.",
         contextReply: "Sanatçı için 'el'; üretmenin, çalışmanın, dayanışmanın ve insan varoluşunun simgesidir. Yüz ifadesi olmadan yalnızca ellerle güçlü bir toplumsal anlatı kurar.",
@@ -657,7 +654,7 @@
         title: "Köylü Kadın",
         artist: "Abidin Dino",
         period: "Erken Cumhuriyet (1923–1950)",
-        image: "images/koylu-kadin.jpg",
+        image: "koylu-kadin.jpg",
         style: "Anadolu insanının yaşam mücadelesini ve vakur duruşunu yansıtan figüratif üslup",
         colorReply: "Toprak tonları ve sade kontrastlar, Anadolu kırsalının gerçekçiliğini ve figürün vakur duruşunu öne çıkarır. Fazlalıklardan arınmış biçimler anlatımı doğrudan kılar.",
         contextReply: "Cumhuriyet Dönemi sanatında kırsal yaşam ve emekçi kadın figürü, toplumsal dönüşümün ve kültürel köklerin önemli bir parçası olarak ele alınır.",
@@ -670,7 +667,7 @@
         title: "Kompozisyon",
         artist: "Nurullah Berk",
         period: "Erken Cumhuriyet (1923–1950)",
-        image: "images/kompozisyon.jpg",
+        image: "kompozisyon.jpg",
         style: "Kübist ve konstrüktif biçim düzeniyle yerel kültürü birleştiren sentez anlayışı",
         colorReply: "Nurullah Berk, geometrik düzlemler ve dengeli renk bloklarıyla yapısal bir düzen kurar. Parçalanmış ve yeniden birleştirilmiş biçimler esere mimari bir sağlamlık verir.",
         contextReply: "Erken Cumhuriyet döneminde Batı'daki modern sanat akımlarının (özellikle kübizm ve konstrüktivizmin) Türk sanatına uyarlanmasında Nurullah Berk öncü rol oynamıştır.",
@@ -683,7 +680,7 @@
         title: "Kadın",
         artist: "Nurullah Berk",
         period: "Erken Cumhuriyet (1923–1950)",
-        image: "images/kadin.jpg",
+        image: "kadin.jpg",
         style: "Figür ile geometrik yapı arasında kurulan modern Doğu-Batı estetik dengesi",
         colorReply: "Figürün hatları keskin ve düzenli geometrik yüzeylerle dengelenir. Renk alanları hem biçimi ayırır hem de kompozisyonda ritmik bir denge sağlar.",
         contextReply: "Nurullah Berk, geleneksel Türk sanatındaki düzen anlayışını modern biçim diliyle sentezleyerek Cumhuriyet resmine özgün bir yapısal yaklaşım kazandırmıştır.",
@@ -699,7 +696,6 @@
           class="${sizeClass}"
           src="${art.image}"
           alt="${art.title} — ${art.artist}"
-          loading="lazy"
         />
       `;
     }
@@ -814,7 +810,6 @@
       chatInput.value = "";
     });
 
-    // Sekme geçişleri
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -824,7 +819,6 @@
       });
     });
 
-    // Sekme 2: Sanat Eleştirmeni Kartı
     const criticArtwork = document.getElementById("criticArtwork");
     const criticStudent = document.getElementById("criticStudent");
     const criticText = document.getElementById("criticText");
@@ -858,7 +852,6 @@
       alert("Katalog eleştirisi panoya kopyalandı.");
     });
 
-    // Sekme 3: İpucu & Eşleştirme Oyunu
     let gameIndex = 0;
     let gameScore = 0;
     let answeredCurrent = false;
@@ -927,7 +920,6 @@
       renderGameRound();
     });
 
-    // Başlangıç
     selectArtwork(ARTWORKS[0]);
     updateCriticCard();
     renderGameRound();
